@@ -1,0 +1,10 @@
+$ python3 -W error -m unittest discover -s tests
+............................................
+----------------------------------------------------------------------
+Ran 44 tests in 2.198s
+
+OK
+
+$ junk-input probe (76 cases) after hardening
+73
+clear ValueErrors (of 76, other 3 are correct results)

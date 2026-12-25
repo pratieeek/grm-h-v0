@@ -1,4 +1,4 @@
-# GRM-H v0.1 (separate work, not pushed anywhere)
+# GRM-H — partitioned HDC memory, GRM context, CTM refinement.
 from .context import GRMContext
 from .memory import PartitionedMemory
 from .model import GRMH

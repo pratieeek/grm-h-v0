@@ -38,7 +38,8 @@
 
 import numpy as np
 
-from .vectors import bind, nearest, random_vector
+from .vectors import (MAX_DIM, as_finite_vector, bind, check_float,
+                      check_int, nearest, random_vector)
 
 
 class PartitionedMemory:
@@ -47,24 +48,34 @@ class PartitionedMemory:
                  adaptive_threshold=0.15, adaptive_max_partitions=None):
         # Fail early with a clear message. partitions=0 used to
         # blow up later inside argmax, which told us nothing.
-        if dim <= 0 or partitions <= 0 or max_per_partition <= 0:
-            raise ValueError(
-                "dim, partitions and max_per_partition must be positive, "
-                f"got {dim}, {partitions}, {max_per_partition}"
-            )
-        if search_partitions <= 0:
-            raise ValueError("search_partitions must be positive, "
-                             f"got {search_partitions}")
+        # Caps stop dim/partitions typos allocating gigabytes.
+        dim = check_int(dim, "dim", minimum=1, maximum=MAX_DIM)
+        partitions = check_int(partitions, "partitions",
+                               minimum=1, maximum=10000)
+        max_per_partition = check_int(max_per_partition,
+                                      "max_per_partition",
+                                      minimum=1, maximum=1000000)
+        if dim * partitions > 64_000_000:
+            raise ValueError("dim * partitions is too large "
+                             f"({dim} x {partitions}), bundles would "
+                             "not fit comfortably in memory")
+        search_partitions = check_int(search_partitions,
+                                      "search_partitions", minimum=1)
         # A threshold outside [-1, 1] can never (or always) be
         # reached by a cosine score, which would silently turn
         # adaptive search into search-everything or top-1.
-        if not -1.0 <= adaptive_threshold <= 1.0:
-            raise ValueError("adaptive_threshold must be in [-1, 1], "
-                             f"got {adaptive_threshold}")
-        if adaptive_max_partitions is not None \
-                and adaptive_max_partitions <= 0:
-            raise ValueError("adaptive_max_partitions must be positive, "
-                             f"got {adaptive_max_partitions}")
+        adaptive_threshold = check_float(adaptive_threshold,
+                                         "adaptive_threshold",
+                                         minimum=-1.0, maximum=1.0)
+        if not isinstance(adaptive, bool):
+            raise ValueError(f"adaptive must be True or False, got {adaptive!r}")
+        if adaptive_max_partitions is not None:
+            adaptive_max_partitions = check_int(
+                adaptive_max_partitions, "adaptive_max_partitions",
+                minimum=1)
+        # Seed must be a plain non-negative int; a string seed
+        # used to crash inside numpy with a confusing message.
+        seed = check_int(seed, "seed", minimum=0, maximum=2**32 - 1)
         self.dim = dim
         self.partitions = partitions
         self.max_per_partition = max_per_partition
@@ -94,16 +105,18 @@ class PartitionedMemory:
         self.overflow = []
 
     def _check(self, vec):
-        if np.shape(vec) != (self.dim,):
-            raise ValueError(f"expected vector of dim {self.dim}, "
-                             f"got shape {np.shape(vec)}")
+        # Finite check is the important part: a NaN key used to
+        # store "successfully" and poison its whole partition.
+        return as_finite_vector(vec, dim=self.dim, name="memory vector")
 
     def _route_scores(self, key_vec):
         # Cosine to every prototype. Prototypes are bipolar, so
         # their norm is sqrt(dim) and we can skip dividing each
         # one out properly -- ranking is what we need here.
-        key = np.asarray(key_vec, dtype=float)
-        return self._prototype_matrix @ key
+        scores = self._prototype_matrix @ self._check(key_vec)
+        if not np.isfinite(scores).all():
+            raise ValueError("routing scores overflowed to inf/nan")
+        return scores
 
     def route(self, key_vec):
         self._check(key_vec)
@@ -114,8 +127,7 @@ class PartitionedMemory:
         self._check(key_vec)
         if k is None:
             k = self.search_partitions
-        if k <= 0:
-            raise ValueError(f"k must be positive, got {k}")
+        k = check_int(k, "k", minimum=1)
         k = min(k, self.partitions)
         # kind="stable" matters here: routing scores are whole
         # numbers, so ties at the top are common. route() picks
@@ -127,15 +139,21 @@ class PartitionedMemory:
         return [int(p) for p in order[:k]]
 
     def store(self, key_vec, value_vec):
-        self._check(value_vec)
+        key_vec = self._check(key_vec)
+        value_vec = self._check(value_vec)
         part = self.route(key_vec)
         if self.counts[part] >= self.max_per_partition:
             self.overflow.append(part)
             return False
         # Bundle = add the bound pair into the partition sum.
         # We keep the raw sum (not just the sign), recall works
-        # better that way in our tests so far.
-        self.bundles[part] += bind(key_vec, value_vec)
+        # better that way in our tests so far. Build the new
+        # bundle first and only commit it if it stayed finite,
+        # so one huge value cannot poison the partition.
+        new_bundle = self.bundles[part] + bind(key_vec, value_vec)
+        if not np.isfinite(new_bundle).all():
+            raise ValueError("bundle overflowed, pair not stored")
+        self.bundles[part] = new_bundle
         self.counts[part] += 1
         return True
 
@@ -143,9 +161,16 @@ class PartitionedMemory:
         # Unbind: bundle * key should give back something close to
         # the value, plus noise from everything else in the partition.
         # Without a partition given this is the old top-1 behaviour.
+        key_vec = self._check(key_vec)
         if partition is None:
             partition = self.route(key_vec)
-        return bind(self.bundles[partition], key_vec)
+        # partition=-1 used to silently read the last partition,
+        # partition=99 crashed with a bare IndexError.
+        partition = check_int(partition, "partition", minimum=0,
+                              maximum=self.partitions - 1)
+        bundle = as_finite_vector(self.bundles[partition], dim=self.dim,
+                                  name="stored bundle")
+        return bind(bundle, key_vec)
 
     def _adaptive_widths(self):
         # Cumulative round widths: start tiny, roughly double.

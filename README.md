@@ -1,6 +1,6 @@
 <div align="center">
 
-# GRM-H v0.2
+# GRM-H v0.3
 
 ### Partitioned HDC memory · GRM context · CTM refinement
 
@@ -9,8 +9,8 @@ without a runtime LLM and without backpropagation in the core.**
 
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
-[![Tests](https://img.shields.io/badge/Tests-20%20passing-brightgreen?style=for-the-badge)](#-run-it)
-[![Status](https://img.shields.io/badge/Status-Research%20v0.2-orange?style=for-the-badge)](#-roadmap)
+[![Tests](https://img.shields.io/badge/Tests-44%20passing-brightgreen?style=for-the-badge)](#-run-it)
+[![Status](https://img.shields.io/badge/Status-Research%20v0.3-orange?style=for-the-badge)](#-roadmap)
 [![Author](https://img.shields.io/badge/Author-Prateek%20Rai-blueviolet?style=for-the-badge)](#-author)
 
 ![GRM-H results summary](results/charts/summary.png)
@@ -33,7 +33,7 @@ GRM-H explores a different direction:
 | Training needs huge compute + backprop | Local learning rules in the core |
 | World-model claims are hard to verify | Small, reproducible benchmarks first |
 
-> **Honest status:** this is early research code (v0.2, Step 1), not a finished
+> **Honest status:** this is early research code (v0.3, Step 1 + hardening), not a finished
 > model. Numbers below are measured, reproducible, and include the
 > failures. Nothing here is claimed beyond what the experiments show.
 
@@ -128,30 +128,78 @@ terminal output in [`output/`](output/)
 
 ---
 
+### Lorenz dynamical system (v0.3 Step 1)
+
+First temporal / world-model test beyond Pong: predicting a chaotic
+Lorenz system at horizons 1 / 5 / 10 / 20 steps. HDC features
+(sign of a random projection, dim 1024) with a ridge readout,
+against persistence and linear ridge on the raw state.
+Normalised RMSE, lower is better, 5 seeds, no observation noise.
+
+| Horizon | Persistence | Linear | HDC |
+|---:|---:|---:|---:|
+| 1 | 0.077 | **0.063** | 0.250 |
+| 5 | 0.378 | 0.314 | **0.282** |
+| 10 | 0.717 | 0.587 | **0.364** |
+| 20 | 1.200 | 0.870 | **0.447** |
+
+Honest reading: HDC loses badly at horizon 1 — `sign()` throws
+away magnitude. It wins from horizon 5 onward, where the
+nonlinearity matters, and keeps winning with 0.05 observation
+noise. This tests HDC features + a trained readout, **not** yet
+the full Hebbian context/memory pipeline; leave-one-out variants
+are the next step to separate those. Chaos also sets a hard
+limit: a 1e-6 nudge grows to separation 33.6 by 20 s, so this is
+partial prediction, not exact forecasting.
+
+![Lorenz prediction](results/charts/lorenz.png)
+
+Full report: [`docs/v0.3/03-report-step1.md`](docs/v0.3/03-report-step1.md)
+· Planning: [`docs/v0.3/01-planning.md`](docs/v0.3/01-planning.md)
+
+### Hardening (v0.3)
+
+Fuzzing every public entry point with 76 junk inputs (NaN, inf,
+wrong types/shapes, huge sizes) found silent wrong answers,
+confusing crashes, and resource-exhaustion hangs. All are fixed:
+bad input raises a clear `ValueError`, a rejected call never
+poisons stored state, no output is NaN/inf, and size caps stop
+hangs. Experiment results are unchanged. Test suite is now
+**44 passing**, including a fixed-seed fuzz test.
+
+Details: [`docs/v0.3/04-hardening.md`](docs/v0.3/04-hardening.md)
+
+---
+
 ## Version comparison
 
 I keep this table updated with every version, so anyone can see
 what actually changed — and what did not. Same benchmarks, same
 seeds, same setup (dim 1024, 5 seeds) unless a row says otherwise.
 
-|  | v0.1 | v0.2 (Step 1) |
-|---|---|---|
-| Release | [v0.1](https://github.com/pratieeek/grm-h-v0/releases/tag/v0.1) | [v0.2](https://github.com/pratieeek/grm-h-v0/releases/tag/v0.2) |
-| Branch | `dev` — untouched starting point | `main` |
-| Memory search | Fixed top-5 partition search | Adaptive search: expands 1 → 3 → 5 → 10 → 20 … until the match is clean enough |
-| Noisy-key recall, n=100 | 0.964 | **1.000** |
-| Noisy-key recall, n=500 | 0.807 | **0.998** |
-| Noisy-key recall, n=1000 | 0.729 | **0.992** |
-| Exact-key recall (n=100 / 500 / 1000) | 1.000 / 1.000 / 0.9998 | 1.000 / 1.000 / 0.9998 (unchanged) |
-| Avg. partitions searched (noisy, n=1000) | 5 (fixed) | 7.61 (only expands when needed) |
-| Occluded Pong (context, hidden 3 / 6 / 10) | 0.883 / 0.838 / 0.838 | Same — not touched in Step 1, still below the linear baseline |
-| Tests | 14 passing | **20 passing** |
-| Docs | README, design notes, charts | + v0.2 planning docs and report |
+|  | v0.1 | v0.2 (Step 1) | v0.3 (Step 1 + hardening) |
+|---|---|---|---|
+| Release | [v0.1](https://github.com/pratieeek/grm-h-v0/releases/tag/v0.1) | [v0.2](https://github.com/pratieeek/grm-h-v0/releases/tag/v0.2) | [v0.3](https://github.com/pratieeek/grm-h-v0/releases/tag/v0.3) |
+| Branch | `dev` — untouched starting point | `main` | `main` |
+| Memory search | Fixed top-5 partition search | Adaptive search: expands 1 → 3 → 5 → 10 → 20 … until the match is clean enough | Same adaptive search |
+| Noisy-key recall, n=100 | 0.964 | **1.000** | **1.000** |
+| Noisy-key recall, n=500 | 0.807 | **0.998** | **0.998** |
+| Noisy-key recall, n=1000 | 0.729 | **0.992** | **0.992** |
+| Exact-key recall (n=100 / 500 / 1000) | 1.000 / 1.000 / 0.9998 | 1.000 / 1.000 / 0.9998 | 1.000 / 1.000 / 0.9998 (unchanged) |
+| Avg. partitions searched (noisy, n=1000) | 5 (fixed) | 7.61 (only expands when needed) | 7.61 |
+| Occluded Pong (context, hidden 3 / 6 / 10) | 0.883 / 0.838 / 0.838 | Same, still below linear | Same, still below linear |
+| Lorenz RMSE horizon 20 (lower better) | — | — | **HDC 0.447** vs linear 0.870, persistence 1.200 |
+| Lorenz RMSE horizon 1 | — | — | HDC 0.250 vs **linear 0.063** (HDC loses short horizon) |
+| Input hardening | Basic validation | Basic validation | Fuzz-proof: clear errors, no NaN, no state poisoning, size caps |
+| Tests | 14 passing | 20 passing | **44 passing** |
+| Docs | README, design notes, charts | + v0.2 planning docs and report | + v0.3 planning, Lorenz report, hardening report |
 
-Honest read: v0.2 Step 1 fixed the noisy-memory weak point
-(0.729 → 0.992 at n=1000) at a small search cost. Pong and the
-temporal claim are still open — that is the next step, not
-something this version quietly solved.
+Honest read: v0.2 fixed noisy memory (0.729 → 0.992 at n=1000).
+v0.3 adds the first dynamical-system evidence — HDC prediction
+wins at longer Lorenz horizons, loses at horizon 1 — and makes
+the code hard to break. Pong still does not beat linear, and the
+full context pipeline is not yet separated by ablation. Those
+are the next steps, not something quietly solved.
 
 ---
 
@@ -166,7 +214,7 @@ cd grm-h-v0
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 
-.venv/bin/python -m unittest discover tests    # 20 tests
+.venv/bin/python -m unittest discover tests    # 44 tests
 .venv/bin/python experiments/run_all.py        # memory + Pong experiments
 .venv/bin/python experiments/make_charts.py    # regenerate charts
 ```
@@ -190,8 +238,8 @@ grm-h-v0/
 │   ├── context.py         GRM context + Hebbian relations
 │   ├── refine.py          CTM refinement
 │   └── model.py           GRMH model class
-├── tests/             unit + edge-case tests (20)
-├── experiments/       memory, Pong, chart scripts
+├── tests/             unit + edge-case + hardening tests (44)
+├── experiments/       memory, Pong, Lorenz, chart scripts
 ├── results/           measured outputs + charts/
 ├── output/            terminal output + screenshots
 ├── docs/              design notes
@@ -205,6 +253,11 @@ grm-h-v0/
 - [x] **v0.1** — partitioned HDC memory, GRM context, CTM refinement, tests, charts
 - [x] Noisy-key fix: top-5 partition search (0.392 -> 0.729 at n=1000)
 - [x] **v0.2 Step 1** — adaptive partition search (noisy recall 0.729 -> 0.992 at n=1000)
+- [x] **v0.3 Step 1** — Lorenz dynamical stability: HDC wins horizon >=5, loses horizon 1
+- [x] **v0.3 hardening** — fuzz-proof inputs, 44 tests, results unchanged
+- [ ] 5 architecture variants, leave-one-out + accumulative
+- [ ] RL gym benchmarks (CartPole first), then vision-encoder decision
+- [ ] Action + observation noise in gym
 - [ ] Harder Pong: bounces while hidden, real GRM context wired in
 - [ ] Sequence task where context genuinely matters
 - [ ] Matched-parameter / matched-compute ablations vs GRU + Transformer

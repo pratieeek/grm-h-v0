@@ -11,23 +11,31 @@
 
 import numpy as np
 
-from .vectors import cosine
+from .vectors import (as_finite_vector, check_candidates,
+                      check_float, check_int, cosine)
 
 
 def refine(state, candidates, steps=3, step_size=0.3):
-    if steps <= 0 or not candidates:
-        return state
-
-    # asarray first, so a plain list works too, not only ndarrays.
-    current = np.asarray(state, dtype=float).copy()
+    # steps is capped: steps=10**7 used to just hang. step_size
+    # outside [0, 1] overshoots/oscillates instead of refining,
+    # and NaN step_size produced a cryptic NoneType crash.
+    steps = check_int(steps, "steps", minimum=0, maximum=1000)
+    step_size = check_float(step_size, "step_size",
+                            minimum=0.0, maximum=1.0)
+    current = as_finite_vector(state, name="refine state").copy()
+    clean = check_candidates(candidates, dim=current.size)
+    if steps == 0:
+        return current  # a copy, not an alias of the caller's array
     for _ in range(steps):
         # Find closest candidate right now.
         best_vec, best_score = None, -2.0
-        for vec in candidates.values():
+        for vec in clean.values():
             score = cosine(current, vec)
             if score > best_score:
                 best_vec, best_score = vec, score
         # Move a bit towards it. Small steps, not a hard snap,
         # hard snap would just be nearest-neighbour readout.
         current = current + step_size * (best_vec - current)
+        if not np.isfinite(current).all():
+            raise ValueError("refine state overflowed to inf/nan")
     return current

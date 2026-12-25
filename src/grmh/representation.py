@@ -7,30 +7,34 @@
 
 import numpy as np
 
-from .vectors import vector_for_name
+from .vectors import (MAX_DIM, as_finite_vector, check_int,
+                      check_name, vector_for_name)
 
 
 class RepresentationMap:
     def __init__(self, dim=1024):
-        if dim <= 0:
-            raise ValueError(f"dim must be positive, got {dim}")
-        self.dim = dim
+        self.dim = check_int(dim, "dim", minimum=1, maximum=MAX_DIM)
         self.vectors = {}
 
     def get(self, name):
         # Create on first use and cache it after that.
+        # Hand out a copy: returning the stored array let any
+        # caller mutate the codebook in place (and fool the
+        # nearest() cache) without anyone noticing.
+        check_name(name)
         if name not in self.vectors:
             self.vectors[name] = vector_for_name(name, self.dim)
-        return self.vectors[name]
+        return self.vectors[name].copy()
 
     def add(self, name, vector):
         # For loading externally built vectors later.
         # Store a copy as an array, so a list works and later
         # changes to the caller's array don't change our codebook.
-        vector = np.asarray(vector, dtype=float)
-        if vector.shape != (self.dim,):
-            raise ValueError(f"expected dim {self.dim}, "
-                             f"got shape {vector.shape}")
+        # NaN/inf vectors used to be stored happily here and
+        # only exploded much later during recall.
+        check_name(name)
+        vector = as_finite_vector(vector, dim=self.dim,
+                                  name=f"vector for {name!r}")
         self.vectors[name] = vector.copy()
 
     def vocab(self):
