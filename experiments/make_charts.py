@@ -107,7 +107,8 @@ def noisy_chart(rows):
     fig, ax = plt.subplots(figsize=(8, 4.8))
     for setting, noise, colour, label, style in [
         ("partitioned", 0.0, BLUE, "Partitioned, exact key", "-"),
-        ("partitioned", 0.1, ORANGE, "Partitioned, 10% noisy key", "--"),
+        ("partitioned_top5", 0.1, GREEN, "Top-5 search, 10% noisy key (fix)", "-"),
+        ("partitioned", 0.1, ORANGE, "Top-1 routing, 10% noisy key (before)", "--"),
         ("bundle", 0.1, GREY, "Single bundle, 10% noisy key", ":"),
     ]:
         data = sorted(pick(rows, setting=setting, noise=noise), key=lambda r: r["n"])
@@ -123,7 +124,7 @@ def noisy_chart(rows):
             label=label,
         )
 
-    ax.set_title("Noisy-key recall is the weak point (claim C2)\n"
+    ax.set_title("Noisy-key recall: top-5 partition search fix (claim C2)\n"
                  "10% of key bits flipped, dim=1024, 5 seeds")
     ax.set_xlabel("Stored items (n)")
     ax.set_ylabel("Top-1 recall")
@@ -185,10 +186,14 @@ def summary_chart(mem, pong):
     ax.legend(framealpha=0.2)
 
     ax = axes[1]
-    data = sorted(pick(mem, setting="partitioned", noise=0.1), key=lambda r: r["n"])
-    ax.plot([r["n"] for r in data], [r["top1_mean"] for r in data],
-            marker="o", linewidth=2.5, color=ORANGE, label="partitioned noisy")
-    ax.set_title("Noisy-key memory (weak point)")
+    for setting, colour, label in [
+            ("partitioned_top5", GREEN, "top-5 search (fix)"),
+            ("partitioned", ORANGE, "top-1 routing (before)")]:
+        data = sorted(pick(mem, setting=setting, noise=0.1),
+                      key=lambda r: r["n"])
+        ax.plot([r["n"] for r in data], [r["top1_mean"] for r in data],
+                marker="o", linewidth=2.5, color=colour, label=label)
+    ax.set_title("Noisy-key memory (10% flipped)")
     ax.set_xlabel("n")
     ax.set_ylim(-0.05, 1.1)
     ax.grid(True, alpha=0.5)

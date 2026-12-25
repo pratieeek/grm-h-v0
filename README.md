@@ -9,7 +9,7 @@ without a runtime LLM and without backpropagation in the core.**
 
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
-[![Tests](https://img.shields.io/badge/Tests-11%20passing-brightgreen?style=for-the-badge)](#-run-it)
+[![Tests](https://img.shields.io/badge/Tests-14%20passing-brightgreen?style=for-the-badge)](#-run-it)
 [![Status](https://img.shields.io/badge/Status-Research%20v0.1-orange?style=for-the-badge)](#-roadmap)
 [![Author](https://img.shields.io/badge/Author-Prateek%20Rai-blueviolet?style=for-the-badge)](#-author)
 
@@ -83,11 +83,21 @@ Partitioned memory stays near-perfect while a single bundle collapses.
 
 ![Memory recall vs stored items](results/charts/memory_recall_vs_n.png)
 
-### Memory — noisy keys (known weak point)
+### Memory — noisy keys (fixed with top-5 partition search)
 
-With 10% of key bits flipped, partitioned recall drops to
-**0.588 / 0.437 / 0.392** at n = 100 / 500 / 1000.
-Still far above the bundle baseline, but this is the main thing to fix next.
+With 10% of key bits flipped, top-1 routing recall was
+**0.588 / 0.437 / 0.392** at n = 100 / 500 / 1000. Diagnosis showed
+the true partition often was not ranked first for a noisy key, so
+recall now searches the top 5 partitions. Same keys and seeds:
+
+| Stored items | Top-1 routing (before) | Top-5 search (after) |
+|---:|---:|---:|
+| 100 | 0.588 | **0.964** |
+| 500 | 0.437 | **0.807** |
+| 1000 | 0.392 | **0.729** |
+
+Exact-key recall is unchanged. The cost is about 5x the cleanup
+work per recall; `search_partitions=1` restores the old behaviour.
 
 ![Noisy-key recall](results/charts/memory_noisy_recall.png)
 
@@ -122,7 +132,7 @@ cd grm-h-v0
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 
-.venv/bin/python -m unittest discover tests    # 11 tests
+.venv/bin/python -m unittest discover tests    # 14 tests
 .venv/bin/python experiments/run_all.py        # memory + Pong experiments
 .venv/bin/python experiments/make_charts.py    # regenerate charts
 ```
@@ -146,7 +156,7 @@ grm-h-v0/
 │   ├── context.py         GRM context + Hebbian relations
 │   ├── refine.py          CTM refinement
 │   └── model.py           GRMH model class
-├── tests/             unit + edge-case tests (11)
+├── tests/             unit + edge-case tests (14)
 ├── experiments/       memory, Pong, chart scripts
 ├── results/           measured outputs + charts/
 ├── output/            terminal output + screenshots
@@ -159,7 +169,8 @@ grm-h-v0/
 ## Roadmap
 
 - [x] **v0.1** — partitioned HDC memory, GRM context, CTM refinement, tests, charts
-- [ ] Noisy-key fix: top-2 partition search / error-correcting cleanup
+- [x] Noisy-key fix: top-5 partition search (0.392 -> 0.729 at n=1000)
+- [ ] Adaptive partition search: expand only when best match is weak
 - [ ] Harder Pong: bounces while hidden, real GRM context wired in
 - [ ] Sequence task where context genuinely matters
 - [ ] Matched-parameter / matched-compute ablations vs GRU + Transformer

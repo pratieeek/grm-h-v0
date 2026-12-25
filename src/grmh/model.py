@@ -20,7 +20,8 @@ from .vectors import nearest
 
 class GRMH:
     def __init__(self, dim=1024, partitions=10, max_per_partition=20,
-                 context_dim=256, refine_steps=3, seed=0):
+                 context_dim=256, refine_steps=3, seed=0,
+                 search_partitions=5):
         if context_dim > dim:
             # Context vectors are slices of token vectors, so a
             # bigger context_dim just crashes later in the matrix.
@@ -37,6 +38,7 @@ class GRMH:
         self.memory = PartitionedMemory(
             dim=dim, partitions=partitions,
             max_per_partition=max_per_partition, seed=seed,
+            search_partitions=search_partitions,
         )
         self.context = GRMContext(dim=context_dim)
 
@@ -49,7 +51,9 @@ class GRMH:
     def recall(self, key, candidates=None):
         if candidates is None:
             candidates = self.repr.vectors
-        approx = self.memory.recall_vector(self.repr.get(key))
+        # Top-k partition search lives in memory now, so a
+        # noisy key that routes wrong can still be found.
+        approx = self.memory.recall_approx(self.repr.get(key), candidates)
         approx = refine(approx, candidates, steps=self.refine_steps)
         return nearest(approx, candidates)
 

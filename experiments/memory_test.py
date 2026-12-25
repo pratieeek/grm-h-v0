@@ -5,6 +5,11 @@
 # because the first sanity test showed fixed partitions collapse
 # as n grows. That scaling rule is part of what we are testing.
 #
+# "partitioned" searches only the top-1 routed partition (the
+# original v0.1 behaviour). "partitioned_top5" searches the top
+# 5, which is the noisy-key fix. Keeping both in the same run
+# means before/after numbers come from identical keys and seeds.
+#
 # Run from the v0.1 folder:  .venv/bin/python experiments/memory_test.py
 
 import csv
@@ -21,7 +26,7 @@ from grmh.memory import PartitionedMemory
 from grmh.vectors import random_vector
 
 
-def run_one(n, partitions, dim, noise, seed):
+def run_one(n, partitions, dim, noise, seed, search=1):
     rng = np.random.default_rng(seed)
     keys = [random_vector(dim, rng) for _ in range(n)]
     values = [random_vector(dim, rng) for _ in range(n)]
@@ -30,7 +35,7 @@ def run_one(n, partitions, dim, noise, seed):
     mem = PartitionedMemory(
         dim=dim, partitions=partitions,
         max_per_partition=max(20, n // max(partitions, 1) + 10),
-        seed=seed,
+        seed=seed, search_partitions=search,
     )
     stored = sum(1 for k, v in zip(keys, values) if mem.store(k, v))
 
@@ -53,14 +58,17 @@ def main():
     rows = []
 
     for n in (100, 500, 1000):
-        for label, partitions in (("bundle", 1),
-                                  ("partitioned", max(10, n // 10))):
+        for label, partitions, search in (
+                ("bundle", 1, 1),
+                ("partitioned", max(10, n // 10), 1),
+                ("partitioned_top5", max(10, n // 10), 5)):
             for noise in (0.0, 0.1):
-                runs = [run_one(n, partitions, dim, noise, s)
+                runs = [run_one(n, partitions, dim, noise, s, search)
                         for s in seeds]
                 scores = [r[0] for r in runs]
                 row = {
                     "n": n, "setting": label, "partitions": partitions,
+                    "search_partitions": search,
                     "dim": dim, "noise": noise,
                     "top1_mean": round(statistics.mean(scores), 4),
                     "top1_std": round(statistics.pstdev(scores), 4),
@@ -88,16 +96,18 @@ def main():
     with open(os.path.join(out_dir, "memory_results.md"), "w") as f:
         f.write("# Memory results (v0.1)\n\n")
         f.write(f"dim={dim}, 5 seeds, partitioned = about 10 items/partition.\n\n")
-        f.write("| n | setting | partitions | noise | top-1 mean | std "
+        f.write("| n | setting | partitions | search | noise | top-1 mean | std "
                 "| stored (min) | overflow (max) |\n")
-        f.write("|---|---|---|---|---|---|---|---|\n")
+        f.write("|---|---|---|---|---|---|---|---|---|\n")
         for r in rows:
             f.write(f"| {r['n']} | {r['setting']} | {r['partitions']} "
+                    f"| {r['search_partitions']} "
                     f"| {r['noise']} | {r['top1_mean']} | {r['top1_std']} "
                     f"| {r['stored_min']} | {r['overflow_max']} |\n")
         f.write("\nNote: cleanup uses the true value codebook, same for "
-                "both settings. Noisy-key recall is the known weak "
-                "point (claim C2), watch that column.\n")
+                "all settings. partitioned = top-1 routing (original), "
+                "partitioned_top5 = top-5 partition search (noisy-key "
+                "fix, about 5x the cleanup work).\n")
 
     print("saved to results/memory_results.{md,csv,json}")
 
