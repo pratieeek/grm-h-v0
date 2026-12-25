@@ -1,6 +1,6 @@
 <div align="center">
 
-# GRM-H v0.1
+# GRM-H v0.2
 
 ### Partitioned HDC memory · GRM context · CTM refinement
 
@@ -9,8 +9,8 @@ without a runtime LLM and without backpropagation in the core.**
 
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](LICENSE)
-[![Tests](https://img.shields.io/badge/Tests-11%20passing-brightgreen?style=for-the-badge)](#-run-it)
-[![Status](https://img.shields.io/badge/Status-Research%20v0.1-orange?style=for-the-badge)](#-roadmap)
+[![Tests](https://img.shields.io/badge/Tests-20%20passing-brightgreen?style=for-the-badge)](#-run-it)
+[![Status](https://img.shields.io/badge/Status-Research%20v0.2-orange?style=for-the-badge)](#-roadmap)
 [![Author](https://img.shields.io/badge/Author-Prateek%20Rai-blueviolet?style=for-the-badge)](#-author)
 
 ![GRM-H results summary](results/charts/summary.png)
@@ -33,7 +33,7 @@ GRM-H explores a different direction:
 | Training needs huge compute + backprop | Local learning rules in the core |
 | World-model claims are hard to verify | Small, reproducible benchmarks first |
 
-> **Honest status:** this is early research code (v0.1), not a finished
+> **Honest status:** this is early research code (v0.2, Step 1), not a finished
 > model. Numbers below are measured, reproducible, and include the
 > failures. Nothing here is claimed beyond what the experiments show.
 
@@ -83,13 +83,31 @@ Partitioned memory stays near-perfect while a single bundle collapses.
 
 ![Memory recall vs stored items](results/charts/memory_recall_vs_n.png)
 
-### Memory — noisy keys (known weak point)
+### Memory — noisy keys (adaptive search, v0.2 Step 1)
 
-With 10% of key bits flipped, partitioned recall drops to
-**0.588 / 0.437 / 0.392** at n = 100 / 500 / 1000.
-Still far above the bundle baseline, but this is the main thing to fix next.
+With 10% of key bits flipped, recall used to fail because the true
+partition often was not ranked first. Top-5 search helped. v0.2 goes
+further: adaptive search expands in rounds (1 → 3 → 5 → 10 → 20 …)
+and stops as soon as a match is clean enough (threshold 0.15, picked
+on separate validation seeds, not the test seeds).
+
+| Stored items | Top-5 search (v0.1) | Adaptive search (v0.2) | Avg partitions searched |
+|---:|---:|---:|---:|
+| 100 | 0.964 | **1.000** | 2.32 |
+| 500 | 0.807 | **0.998** | 5.04 |
+| 1000 | 0.729 | **0.992** | 7.61 |
+
+Exact-key recall is unchanged (1.000 / 1.000 / 0.9998) and easy
+queries still stop after searching 1 partition. Honest cost: a
+completely unknown key searches every partition before giving up.
 
 ![Noisy-key recall](results/charts/memory_noisy_recall.png)
+
+![Adaptive search cost](results/charts/adaptive_search_cost.png)
+
+Full professional report (PDF):
+[`output/GRM-H-Report-v0.2-Step1-Prateek-Rai.pdf`](output/GRM-H-Report-v0.2-Step1-Prateek-Rai.pdf)
+· Planning docs: [`docs/v0.2/`](docs/v0.2/)
 
 ### Occluded Pong (simplified 1D)
 
@@ -122,7 +140,7 @@ cd grm-h-v0
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 
-.venv/bin/python -m unittest discover tests    # 11 tests
+.venv/bin/python -m unittest discover tests    # 20 tests
 .venv/bin/python experiments/run_all.py        # memory + Pong experiments
 .venv/bin/python experiments/make_charts.py    # regenerate charts
 ```
@@ -146,7 +164,7 @@ grm-h-v0/
 │   ├── context.py         GRM context + Hebbian relations
 │   ├── refine.py          CTM refinement
 │   └── model.py           GRMH model class
-├── tests/             unit + edge-case tests (11)
+├── tests/             unit + edge-case tests (14)
 ├── experiments/       memory, Pong, chart scripts
 ├── results/           measured outputs + charts/
 ├── output/            terminal output + screenshots
@@ -159,7 +177,8 @@ grm-h-v0/
 ## Roadmap
 
 - [x] **v0.1** — partitioned HDC memory, GRM context, CTM refinement, tests, charts
-- [ ] Noisy-key fix: top-2 partition search / error-correcting cleanup
+- [x] Noisy-key fix: top-5 partition search (0.392 -> 0.729 at n=1000)
+- [ ] Adaptive partition search: expand only when best match is weak
 - [ ] Harder Pong: bounces while hidden, real GRM context wired in
 - [ ] Sequence task where context genuinely matters
 - [ ] Matched-parameter / matched-compute ablations vs GRU + Transformer

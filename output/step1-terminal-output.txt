@@ -1,0 +1,62 @@
+$ python3 -W error -m unittest discover -s tests -v
+test_adaptive_beats_top1_and_top5_on_noisy_keys (test_adaptive_search.TestAdaptiveSearch.test_adaptive_beats_top1_and_top5_on_noisy_keys) ... ok
+test_bad_adaptive_settings_rejected (test_adaptive_search.TestAdaptiveSearch.test_bad_adaptive_settings_rejected) ... ok
+test_easy_exact_query_stops_after_first_round (test_adaptive_search.TestAdaptiveSearch.test_easy_exact_query_stops_after_first_round) ... ok
+test_exact_recall_unchanged (test_adaptive_search.TestAdaptiveSearch.test_exact_recall_unchanged) ... ok
+test_impossible_query_terminates_at_max (test_adaptive_search.TestAdaptiveSearch.test_impossible_query_terminates_at_max) ... ok
+test_searched_count_matches_round_widths (test_adaptive_search.TestAdaptiveSearch.test_searched_count_matches_round_widths) ... ok
+test_learns_simple_sequence (test_context.TestContext.test_learns_simple_sequence) ... ok
+test_refine_steps_zero_still_works (test_context.TestContext.test_refine_steps_zero_still_works) ... ok
+test_context_dim_bigger_than_dim_rejected (test_edge_cases.TestEdgeCases.test_context_dim_bigger_than_dim_rejected) ... ok
+test_nearest_after_swapping_values (test_edge_cases.TestEdgeCases.test_nearest_after_swapping_values) ... ok
+test_nearest_no_candidates (test_edge_cases.TestEdgeCases.test_nearest_no_candidates) ... ok
+test_nearest_zero_query (test_edge_cases.TestEdgeCases.test_nearest_zero_query) ... ok
+test_predict_next_no_candidates (test_edge_cases.TestEdgeCases.test_predict_next_no_candidates) ... ok
+test_zero_partitions_rejected (test_edge_cases.TestEdgeCases.test_zero_partitions_rejected) ... ok
+test_overflow_is_reported (test_memory.TestMemory.test_overflow_is_reported) ... ok
+test_remember_and_recall (test_memory.TestMemory.test_remember_and_recall) ... ok
+test_same_name_same_vector (test_memory.TestMemory.test_same_name_same_vector) ... ok
+test_bad_search_partitions_rejected (test_memory.TestNoisyKeySearch.test_bad_search_partitions_rejected) ... ok
+test_route_top_order_and_length (test_memory.TestNoisyKeySearch.test_route_top_order_and_length) ... ok
+test_top5_beats_top1_on_noisy_keys (test_memory.TestNoisyKeySearch.test_top5_beats_top1_on_noisy_keys) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 1.179s
+
+OK
+
+$ python3 experiments/threshold_validation.py
+{'n': 100, 'noise': 0.0, 'validation_seeds': '100-104', 'correct_score_p1': 0.217, 'correct_score_p5': 0.249, 'correct_score_median': 0.307, 'wrong_best_p95': 0.114, 'wrong_best_p99': 0.122, 'wrong_best_max': 0.136, 'true_rank_le1': 1.0, 'true_rank_le5': 1.0, 'true_rank_le10': 1.0, 'true_rank_le20': 1.0}
+{'n': 100, 'noise': 0.1, 'validation_seeds': '100-104', 'correct_score_p1': 0.169, 'correct_score_p5': 0.186, 'correct_score_median': 0.248, 'wrong_best_p95': 0.114, 'wrong_best_p99': 0.123, 'wrong_best_max': 0.138, 'true_rank_le1': 0.596, 'true_rank_le5': 0.97, 'true_rank_le10': 1.0, 'true_rank_le20': 1.0}
+{'n': 500, 'noise': 0.0, 'validation_seeds': '100-104', 'correct_score_p1': 0.199, 'correct_score_p5': 0.23, 'correct_score_median': 0.307, 'wrong_best_p95': 0.126, 'wrong_best_p99': 0.138, 'wrong_best_max': 0.154, 'true_rank_le1': 1.0, 'true_rank_le5': 1.0, 'true_rank_le10': 1.0, 'true_rank_le20': 1.0}
+{'n': 500, 'noise': 0.1, 'validation_seeds': '100-104', 'correct_score_p1': 0.152, 'correct_score_p5': 0.178, 'correct_score_median': 0.247, 'wrong_best_p95': 0.126, 'wrong_best_p99': 0.137, 'wrong_best_max': 0.184, 'true_rank_le1': 0.421, 'true_rank_le5': 0.804, 'true_rank_le10': 0.926, 'true_rank_le20': 0.986}
+{'n': 1000, 'noise': 0.0, 'validation_seeds': '100-104', 'correct_score_p1': 0.199, 'correct_score_p5': 0.226, 'correct_score_median': 0.308, 'wrong_best_p95': 0.131, 'wrong_best_p99': 0.143, 'wrong_best_max': 0.17, 'true_rank_le1': 1.0, 'true_rank_le5': 1.0, 'true_rank_le10': 1.0, 'true_rank_le20': 1.0}
+{'n': 1000, 'noise': 0.1, 'validation_seeds': '100-104', 'correct_score_p1': 0.151, 'correct_score_p5': 0.176, 'correct_score_median': 0.246, 'wrong_best_p95': 0.132, 'wrong_best_p99': 0.144, 'wrong_best_max': 0.163, 'true_rank_le1': 0.386, 'true_rank_le5': 0.738, 'true_rank_le10': 0.884, 'true_rank_le20': 0.964}
+saved to results/threshold_validation.{md,json}
+
+$ python3 experiments/memory_test.py
+{'n': 100, 'setting': 'bundle', 'partitions': 1, 'search_partitions': 1, 'dim': 1024, 'noise': 0.0, 'top1_mean': 0.774, 'top1_std': 0.0206, 'seeds': 5, 'stored_min': 100, 'overflow_max': 0, 'avg_searched_mean': 1, 'avg_searched_std': 0.0}
+{'n': 100, 'setting': 'bundle', 'partitions': 1, 'search_partitions': 1, 'dim': 1024, 'noise': 0.1, 'top1_mean': 0.528, 'top1_std': 0.056, 'seeds': 5, 'stored_min': 100, 'overflow_max': 0, 'avg_searched_mean': 1, 'avg_searched_std': 0.0}
+{'n': 100, 'setting': 'partitioned', 'partitions': 10, 'search_partitions': 1, 'dim': 1024, 'noise': 0.0, 'top1_mean': 1.0, 'top1_std': 0.0, 'seeds': 5, 'stored_min': 100, 'overflow_max': 0, 'avg_searched_mean': 1, 'avg_searched_std': 0.0}
+{'n': 100, 'setting': 'partitioned', 'partitions': 10, 'search_partitions': 1, 'dim': 1024, 'noise': 0.1, 'top1_mean': 0.588, 'top1_std': 0.0445, 'seeds': 5, 'stored_min': 100, 'overflow_max': 0, 'avg_searched_mean': 1, 'avg_searched_std': 0.0}
+{'n': 100, 'setting': 'partitioned_top5', 'partitions': 10, 'search_partitions': 5, 'dim': 1024, 'noise': 0.0, 'top1_mean': 1.0, 'top1_std': 0.0, 'seeds': 5, 'stored_min': 100, 'overflow_max': 0, 'avg_searched_mean': 5, 'avg_searched_std': 0.0}
+{'n': 100, 'setting': 'partitioned_top5', 'partitions': 10, 'search_partitions': 5, 'dim': 1024, 'noise': 0.1, 'top1_mean': 0.964, 'top1_std': 0.0185, 'seeds': 5, 'stored_min': 100, 'overflow_max': 0, 'avg_searched_mean': 5, 'avg_searched_std': 0.0}
+{'n': 100, 'setting': 'partitioned_adaptive', 'partitions': 10, 'search_partitions': 5, 'dim': 1024, 'noise': 0.0, 'top1_mean': 1.0, 'top1_std': 0.0, 'seeds': 5, 'stored_min': 100, 'overflow_max': 0, 'avg_searched_mean': 1, 'avg_searched_std': 0.0}
+{'n': 100, 'setting': 'partitioned_adaptive', 'partitions': 10, 'search_partitions': 5, 'dim': 1024, 'noise': 0.1, 'top1_mean': 1.0, 'top1_std': 0.0, 'seeds': 5, 'stored_min': 100, 'overflow_max': 0, 'avg_searched_mean': 2.32, 'avg_searched_std': 0.24}
+{'n': 500, 'setting': 'bundle', 'partitions': 1, 'search_partitions': 1, 'dim': 1024, 'noise': 0.0, 'top1_mean': 0.0632, 'top1_std': 0.0108, 'seeds': 5, 'stored_min': 500, 'overflow_max': 0, 'avg_searched_mean': 1, 'avg_searched_std': 0.0}
+{'n': 500, 'setting': 'bundle', 'partitions': 1, 'search_partitions': 1, 'dim': 1024, 'noise': 0.1, 'top1_mean': 0.036, 'top1_std': 0.0072, 'seeds': 5, 'stored_min': 500, 'overflow_max': 0, 'avg_searched_mean': 1, 'avg_searched_std': 0.0}
+{'n': 500, 'setting': 'partitioned', 'partitions': 50, 'search_partitions': 1, 'dim': 1024, 'noise': 0.0, 'top1_mean': 1.0, 'top1_std': 0.0, 'seeds': 5, 'stored_min': 500, 'overflow_max': 0, 'avg_searched_mean': 1, 'avg_searched_std': 0.0}
+{'n': 500, 'setting': 'partitioned', 'partitions': 50, 'search_partitions': 1, 'dim': 1024, 'noise': 0.1, 'top1_mean': 0.4368, 'top1_std': 0.0311, 'seeds': 5, 'stored_min': 500, 'overflow_max': 0, 'avg_searched_mean': 1, 'avg_searched_std': 0.0}
+{'n': 500, 'setting': 'partitioned_top5', 'partitions': 50, 'search_partitions': 5, 'dim': 1024, 'noise': 0.0, 'top1_mean': 1.0, 'top1_std': 0.0, 'seeds': 5, 'stored_min': 500, 'overflow_max': 0, 'avg_searched_mean': 5, 'avg_searched_std': 0.0}
+{'n': 500, 'setting': 'partitioned_top5', 'partitions': 50, 'search_partitions': 5, 'dim': 1024, 'noise': 0.1, 'top1_mean': 0.8068, 'top1_std': 0.018, 'seeds': 5, 'stored_min': 500, 'overflow_max': 0, 'avg_searched_mean': 5, 'avg_searched_std': 0.0}
+{'n': 500, 'setting': 'partitioned_adaptive', 'partitions': 50, 'search_partitions': 5, 'dim': 1024, 'noise': 0.0, 'top1_mean': 1.0, 'top1_std': 0.0, 'seeds': 5, 'stored_min': 500, 'overflow_max': 0, 'avg_searched_mean': 1, 'avg_searched_std': 0.0}
+{'n': 500, 'setting': 'partitioned_adaptive', 'partitions': 50, 'search_partitions': 5, 'dim': 1024, 'noise': 0.1, 'top1_mean': 0.998, 'top1_std': 0.0, 'seeds': 5, 'stored_min': 500, 'overflow_max': 0, 'avg_searched_mean': 5.04, 'avg_searched_std': 0.35}
+{'n': 1000, 'setting': 'bundle', 'partitions': 1, 'search_partitions': 1, 'dim': 1024, 'noise': 0.0, 'top1_mean': 0.0176, 'top1_std': 0.0023, 'seeds': 5, 'stored_min': 1000, 'overflow_max': 0, 'avg_searched_mean': 1, 'avg_searched_std': 0.0}
+{'n': 1000, 'setting': 'bundle', 'partitions': 1, 'search_partitions': 1, 'dim': 1024, 'noise': 0.1, 'top1_mean': 0.0136, 'top1_std': 0.0052, 'seeds': 5, 'stored_min': 1000, 'overflow_max': 0, 'avg_searched_mean': 1, 'avg_searched_std': 0.0}
+{'n': 1000, 'setting': 'partitioned', 'partitions': 100, 'search_partitions': 1, 'dim': 1024, 'noise': 0.0, 'top1_mean': 0.9998, 'top1_std': 0.0004, 'seeds': 5, 'stored_min': 999, 'overflow_max': 1, 'avg_searched_mean': 1, 'avg_searched_std': 0.0}
+{'n': 1000, 'setting': 'partitioned', 'partitions': 100, 'search_partitions': 1, 'dim': 1024, 'noise': 0.1, 'top1_mean': 0.3924, 'top1_std': 0.0103, 'seeds': 5, 'stored_min': 999, 'overflow_max': 1, 'avg_searched_mean': 1, 'avg_searched_std': 0.0}
+{'n': 1000, 'setting': 'partitioned_top5', 'partitions': 100, 'search_partitions': 5, 'dim': 1024, 'noise': 0.0, 'top1_mean': 0.9998, 'top1_std': 0.0004, 'seeds': 5, 'stored_min': 999, 'overflow_max': 1, 'avg_searched_mean': 5, 'avg_searched_std': 0.0}
+{'n': 1000, 'setting': 'partitioned_top5', 'partitions': 100, 'search_partitions': 5, 'dim': 1024, 'noise': 0.1, 'top1_mean': 0.729, 'top1_std': 0.0128, 'seeds': 5, 'stored_min': 999, 'overflow_max': 1, 'avg_searched_mean': 5, 'avg_searched_std': 0.0}
+{'n': 1000, 'setting': 'partitioned_adaptive', 'partitions': 100, 'search_partitions': 5, 'dim': 1024, 'noise': 0.0, 'top1_mean': 0.9998, 'top1_std': 0.0004, 'seeds': 5, 'stored_min': 999, 'overflow_max': 1, 'avg_searched_mean': 1.02, 'avg_searched_std': 0.04}
+{'n': 1000, 'setting': 'partitioned_adaptive', 'partitions': 100, 'search_partitions': 5, 'dim': 1024, 'noise': 0.1, 'top1_mean': 0.992, 'top1_std': 0.004, 'seeds': 5, 'stored_min': 999, 'overflow_max': 1, 'avg_searched_mean': 7.61, 'avg_searched_std': 0.67}
+saved to results/memory_results.{md,csv,json}

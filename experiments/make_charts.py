@@ -107,7 +107,9 @@ def noisy_chart(rows):
     fig, ax = plt.subplots(figsize=(8, 4.8))
     for setting, noise, colour, label, style in [
         ("partitioned", 0.0, BLUE, "Partitioned, exact key", "-"),
-        ("partitioned", 0.1, ORANGE, "Partitioned, 10% noisy key", "--"),
+        ("partitioned_adaptive", 0.1, BLUE, "Adaptive search, 10% noisy key (v0.2)", "-"),
+        ("partitioned_top5", 0.1, GREEN, "Top-5 search, 10% noisy key (v0.1 fix)", "-"),
+        ("partitioned", 0.1, ORANGE, "Top-1 routing, 10% noisy key (before)", "--"),
         ("bundle", 0.1, GREY, "Single bundle, 10% noisy key", ":"),
     ]:
         data = sorted(pick(rows, setting=setting, noise=noise), key=lambda r: r["n"])
@@ -123,7 +125,7 @@ def noisy_chart(rows):
             label=label,
         )
 
-    ax.set_title("Noisy-key recall is the weak point (claim C2)\n"
+    ax.set_title("Noisy-key recall: adaptive partition search (v0.2 Step 1)\n"
                  "10% of key bits flipped, dim=1024, 5 seeds")
     ax.set_xlabel("Stored items (n)")
     ax.set_ylabel("Top-1 recall")
@@ -167,6 +169,36 @@ def pong_chart(rows):
     finish(fig, "pong_hit_rate.png")
 
 
+def adaptive_cost_chart(rows):
+    # Recall gain is only honest next to its cost: how many
+    # partitions adaptive search actually looked at, per query.
+    fig, ax = plt.subplots(figsize=(8, 4.8))
+    for noise, colour, label in [(0.0, BLUE, "Exact key"),
+                                 (0.1, ORANGE, "10% noisy key")]:
+        data = sorted(pick(rows, setting="partitioned_adaptive",
+                           noise=noise), key=lambda r: r["n"])
+        ax.errorbar([r["n"] for r in data],
+                    [r["avg_searched_mean"] for r in data],
+                    yerr=[r["avg_searched_std"] for r in data],
+                    marker="o", linewidth=2.5, capsize=4,
+                    color=colour, label=label)
+        for r in data:
+            ax.annotate(f'{r["avg_searched_mean"]:.2f}',
+                        (r["n"], r["avg_searched_mean"]),
+                        textcoords="offset points", xytext=(0, 8),
+                        ha="center", fontsize=9)
+    ax.axhline(5, color=GREEN, linestyle="--", linewidth=1.5,
+               label="Fixed top-5 cost (v0.1)")
+    ax.set_title("Adaptive search cost: avg partitions searched per query\n"
+                 "dim=1024, 5 seeds, error bars = std")
+    ax.set_xlabel("Stored items (n)")
+    ax.set_ylabel("Avg partitions searched")
+    ax.set_xticks(sorted({r["n"] for r in rows}))
+    ax.grid(True, alpha=0.5)
+    ax.legend(framealpha=0.2)
+    finish(fig, "adaptive_search_cost.png")
+
+
 def summary_chart(mem, pong):
     # one-page summary for pitching - all three stories side by side,
     # including the two where we are not winning yet
@@ -185,10 +217,15 @@ def summary_chart(mem, pong):
     ax.legend(framealpha=0.2)
 
     ax = axes[1]
-    data = sorted(pick(mem, setting="partitioned", noise=0.1), key=lambda r: r["n"])
-    ax.plot([r["n"] for r in data], [r["top1_mean"] for r in data],
-            marker="o", linewidth=2.5, color=ORANGE, label="partitioned noisy")
-    ax.set_title("Noisy-key memory (weak point)")
+    for setting, colour, label in [
+            ("partitioned_adaptive", BLUE, "adaptive (v0.2)"),
+            ("partitioned_top5", GREEN, "top-5 search (v0.1)"),
+            ("partitioned", ORANGE, "top-1 routing (before)")]:
+        data = sorted(pick(mem, setting=setting, noise=0.1),
+                      key=lambda r: r["n"])
+        ax.plot([r["n"] for r in data], [r["top1_mean"] for r in data],
+                marker="o", linewidth=2.5, color=colour, label=label)
+    ax.set_title("Noisy-key memory (10% flipped)")
     ax.set_xlabel("n")
     ax.set_ylim(-0.05, 1.1)
     ax.grid(True, alpha=0.5)
@@ -205,7 +242,7 @@ def summary_chart(mem, pong):
     ax.grid(True, alpha=0.5)
     ax.legend(framealpha=0.2)
 
-    fig.suptitle("GRM-H v0.1 results summary (5 seeds each)", fontsize=14)
+    fig.suptitle("GRM-H results summary - v0.2 Step 1 adaptive search (5 seeds each)", fontsize=14)
     finish(fig, "summary.png")
 
 
@@ -214,5 +251,6 @@ if __name__ == "__main__":
     pong = load("pong_results.json")
     memory_chart(memory)
     noisy_chart(memory)
+    adaptive_cost_chart(memory)
     pong_chart(pong)
     summary_chart(memory, pong)
