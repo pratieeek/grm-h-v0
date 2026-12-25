@@ -1,0 +1,51 @@
+$ python3 -m unittest discover tests -v
+test_learns_simple_sequence (test_context.TestContext.test_learns_simple_sequence) ... ok
+test_refine_steps_zero_still_works (test_context.TestContext.test_refine_steps_zero_still_works) ... ok
+test_context_dim_bigger_than_dim_rejected (test_edge_cases.TestEdgeCases.test_context_dim_bigger_than_dim_rejected) ... ok
+test_nearest_after_swapping_values (test_edge_cases.TestEdgeCases.test_nearest_after_swapping_values) ... ok
+test_nearest_no_candidates (test_edge_cases.TestEdgeCases.test_nearest_no_candidates) ... ok
+test_nearest_zero_query (test_edge_cases.TestEdgeCases.test_nearest_zero_query) ... ok
+test_predict_next_no_candidates (test_edge_cases.TestEdgeCases.test_predict_next_no_candidates) ... ok
+test_zero_partitions_rejected (test_edge_cases.TestEdgeCases.test_zero_partitions_rejected) ... ok
+test_overflow_is_reported (test_memory.TestMemory.test_overflow_is_reported) ... ok
+test_remember_and_recall (test_memory.TestMemory.test_remember_and_recall) ... ok
+test_same_name_same_vector (test_memory.TestMemory.test_same_name_same_vector) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.075s
+
+OK
+
+$ python3 experiments/run_all.py
+== memory ==
+{'n': 100, 'setting': 'bundle', 'partitions': 1, 'dim': 1024, 'noise': 0.0, 'top1_mean': 0.774, 'top1_std': 0.0206, 'seeds': 5, 'stored_min': 100, 'overflow_max': 0}
+{'n': 100, 'setting': 'bundle', 'partitions': 1, 'dim': 1024, 'noise': 0.1, 'top1_mean': 0.528, 'top1_std': 0.056, 'seeds': 5, 'stored_min': 100, 'overflow_max': 0}
+{'n': 100, 'setting': 'partitioned', 'partitions': 10, 'dim': 1024, 'noise': 0.0, 'top1_mean': 1.0, 'top1_std': 0.0, 'seeds': 5, 'stored_min': 100, 'overflow_max': 0}
+{'n': 100, 'setting': 'partitioned', 'partitions': 10, 'dim': 1024, 'noise': 0.1, 'top1_mean': 0.588, 'top1_std': 0.0445, 'seeds': 5, 'stored_min': 100, 'overflow_max': 0}
+{'n': 500, 'setting': 'bundle', 'partitions': 1, 'dim': 1024, 'noise': 0.0, 'top1_mean': 0.0632, 'top1_std': 0.0108, 'seeds': 5, 'stored_min': 500, 'overflow_max': 0}
+{'n': 500, 'setting': 'bundle', 'partitions': 1, 'dim': 1024, 'noise': 0.1, 'top1_mean': 0.036, 'top1_std': 0.0072, 'seeds': 5, 'stored_min': 500, 'overflow_max': 0}
+{'n': 500, 'setting': 'partitioned', 'partitions': 50, 'dim': 1024, 'noise': 0.0, 'top1_mean': 1.0, 'top1_std': 0.0, 'seeds': 5, 'stored_min': 500, 'overflow_max': 0}
+{'n': 500, 'setting': 'partitioned', 'partitions': 50, 'dim': 1024, 'noise': 0.1, 'top1_mean': 0.4368, 'top1_std': 0.0311, 'seeds': 5, 'stored_min': 500, 'overflow_max': 0}
+{'n': 1000, 'setting': 'bundle', 'partitions': 1, 'dim': 1024, 'noise': 0.0, 'top1_mean': 0.0176, 'top1_std': 0.0023, 'seeds': 5, 'stored_min': 1000, 'overflow_max': 0}
+{'n': 1000, 'setting': 'bundle', 'partitions': 1, 'dim': 1024, 'noise': 0.1, 'top1_mean': 0.0136, 'top1_std': 0.0052, 'seeds': 5, 'stored_min': 1000, 'overflow_max': 0}
+{'n': 1000, 'setting': 'partitioned', 'partitions': 100, 'dim': 1024, 'noise': 0.0, 'top1_mean': 0.9998, 'top1_std': 0.0004, 'seeds': 5, 'stored_min': 999, 'overflow_max': 1}
+{'n': 1000, 'setting': 'partitioned', 'partitions': 100, 'dim': 1024, 'noise': 0.1, 'top1_mean': 0.3924, 'top1_std': 0.0103, 'seeds': 5, 'stored_min': 999, 'overflow_max': 1}
+saved to results/memory_results.{md,csv,json}
+
+== pong ==
+{'hidden_steps': 3, 'player': 'stateless', 'hit_rate_mean': 0.4618, 'hit_rate_std': 0.0038, 'seeds': 5}
+{'hidden_steps': 3, 'player': 'linear', 'hit_rate_mean': 0.9573, 'hit_rate_std': 0.0032, 'seeds': 5}
+{'hidden_steps': 3, 'player': 'context', 'hit_rate_mean': 0.883, 'hit_rate_std': 0.006, 'seeds': 5}
+{'hidden_steps': 6, 'player': 'stateless', 'hit_rate_mean': 0.2807, 'hit_rate_std': 0.0062, 'seeds': 5}
+{'hidden_steps': 6, 'player': 'linear', 'hit_rate_mean': 0.9012, 'hit_rate_std': 0.0057, 'seeds': 5}
+{'hidden_steps': 6, 'player': 'context', 'hit_rate_mean': 0.8375, 'hit_rate_std': 0.0089, 'seeds': 5}
+{'hidden_steps': 10, 'player': 'stateless', 'hit_rate_mean': 0.1926, 'hit_rate_std': 0.0066, 'seeds': 5}
+{'hidden_steps': 10, 'player': 'linear', 'hit_rate_mean': 0.8437, 'hit_rate_std': 0.009, 'seeds': 5}
+{'hidden_steps': 10, 'player': 'context', 'hit_rate_mean': 0.8375, 'hit_rate_std': 0.0089, 'seeds': 5}
+saved to results/pong_results.{md,json}
+
+$ python3 experiments/make_charts.py
+wrote results/charts/memory_recall_vs_n.png
+wrote results/charts/memory_noisy_recall.png
+wrote results/charts/pong_hit_rate.png
+wrote results/charts/summary.png

@@ -1,0 +1,16 @@
+{
+    // Use the project venv, system python does not have numpy.
+    // If imports go red again, check this interpreter first.
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+    "python.languageServer": "Pylance",
+    "python.analysis.extraPaths": ["src"],
+    "python.testing.unittestEnabled": true,
+    "python.testing.pytestEnabled": false,
+    "python.testing.unittestArgs": ["discover", "-s", "tests"],
+    "terminal.integrated.env.linux": {
+        "PYTHONPATH": "${workspaceFolder}/src"
+    },
+    "editor.tabSize": 4,
+    "editor.formatOnSave": false,
+    "files.trimTrailingWhitespace": true
+}
