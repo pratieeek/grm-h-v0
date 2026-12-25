@@ -105,8 +105,7 @@ completely unknown key searches every partition before giving up.
 
 ![Adaptive search cost](results/charts/adaptive_search_cost.png)
 
-Full professional report (PDF):
-[`output/GRM-H-Report-v0.2-Step1-Prateek-Rai.pdf`](output/GRM-H-Report-v0.2-Step1-Prateek-Rai.pdf)
+Full report: [`docs/v0.2/06-report.md`](docs/v0.2/06-report.md)
 · Planning docs: [`docs/v0.2/`](docs/v0.2/)
 
 ### Occluded Pong (simplified 1D)
@@ -147,7 +146,7 @@ seeds, same setup (dim 1024, 5 seeds) unless a row says otherwise.
 | Avg. partitions searched (noisy, n=1000) | 5 (fixed) | 7.61 (only expands when needed) |
 | Occluded Pong (context, hidden 3 / 6 / 10) | 0.883 / 0.838 / 0.838 | Same — not touched in Step 1, still below the linear baseline |
 | Tests | 14 passing | **20 passing** |
-| Docs | README, design notes, charts | + v0.2 planning docs and a professional PDF report |
+| Docs | README, design notes, charts | + v0.2 planning docs and report |
 
 Honest read: v0.2 Step 1 fixed the noisy-memory weak point
 (0.729 → 0.992 at n=1000) at a small search cost. Pong and the
