@@ -129,6 +129,33 @@ terminal output in [`output/`](output/)
 
 ---
 
+## Version comparison
+
+I keep this table updated with every version, so anyone can see
+what actually changed — and what did not. Same benchmarks, same
+seeds, same setup (dim 1024, 5 seeds) unless a row says otherwise.
+
+|  | v0.1 | v0.2 (Step 1) |
+|---|---|---|
+| Release | [v0.1](https://github.com/pratieeek/grm-h-v0/releases/tag/v0.1) | [v0.2](https://github.com/pratieeek/grm-h-v0/releases/tag/v0.2) |
+| Branch | `dev` — untouched starting point | `main` |
+| Memory search | Fixed top-5 partition search | Adaptive search: expands 1 → 3 → 5 → 10 → 20 … until the match is clean enough |
+| Noisy-key recall, n=100 | 0.964 | **1.000** |
+| Noisy-key recall, n=500 | 0.807 | **0.998** |
+| Noisy-key recall, n=1000 | 0.729 | **0.992** |
+| Exact-key recall (n=100 / 500 / 1000) | 1.000 / 1.000 / 0.9998 | 1.000 / 1.000 / 0.9998 (unchanged) |
+| Avg. partitions searched (noisy, n=1000) | 5 (fixed) | 7.61 (only expands when needed) |
+| Occluded Pong (context, hidden 3 / 6 / 10) | 0.883 / 0.838 / 0.838 | Same — not touched in Step 1, still below the linear baseline |
+| Tests | 14 passing | **20 passing** |
+| Docs | README, design notes, charts | + v0.2 planning docs and a professional PDF report |
+
+Honest read: v0.2 Step 1 fixed the noisy-memory weak point
+(0.729 → 0.992 at n=1000) at a small search cost. Pong and the
+temporal claim are still open — that is the next step, not
+something this version quietly solved.
+
+---
+
 ## Run it
 
 Needs Python 3 and numpy (matplotlib for charts).
@@ -164,7 +191,7 @@ grm-h-v0/
 │   ├── context.py         GRM context + Hebbian relations
 │   ├── refine.py          CTM refinement
 │   └── model.py           GRMH model class
-├── tests/             unit + edge-case tests (14)
+├── tests/             unit + edge-case tests (20)
 ├── experiments/       memory, Pong, chart scripts
 ├── results/           measured outputs + charts/
 ├── output/            terminal output + screenshots
@@ -178,7 +205,7 @@ grm-h-v0/
 
 - [x] **v0.1** — partitioned HDC memory, GRM context, CTM refinement, tests, charts
 - [x] Noisy-key fix: top-5 partition search (0.392 -> 0.729 at n=1000)
-- [ ] Adaptive partition search: expand only when best match is weak
+- [x] **v0.2 Step 1** — adaptive partition search (noisy recall 0.729 -> 0.992 at n=1000)
 - [ ] Harder Pong: bounces while hidden, real GRM context wired in
 - [ ] Sequence task where context genuinely matters
 - [ ] Matched-parameter / matched-compute ablations vs GRU + Transformer
