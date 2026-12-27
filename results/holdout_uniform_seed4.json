@@ -1,0 +1,18 @@
+{
+  "grmh_uniform": {
+    "seed": 4,
+    "scores": {
+      "A_train": 500.0,
+      "B1_mild_physics": 445.65,
+      "B2_hard_physics": 395.55,
+      "B3_wide_starts": 304.95,
+      "B4_mirror": 500.0,
+      "B5_extreme_physics": 204.85,
+      "B6_hard_plus_wide": 159.85
+    },
+    "weights_unchanged_by_eval": true,
+    "n_params": 1024,
+    "n_fixed": 1024,
+    "seconds": 123.9
+  }
+}

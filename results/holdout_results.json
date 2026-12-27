@@ -1,0 +1,852 @@
+{
+  "budget_steps": 50000,
+  "batch_size": 64,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "eval_episodes_per_split": 20,
+  "train_distribution": "standard CartPole only",
+  "splits": {
+    "A_train": "{}",
+    "B1_mild_physics": "{'env_kwargs': {'gravity': 12.0, 'mass_pole': 0.15, 'half_length': 0.6, 'force_mag': 9.0}}",
+    "B2_hard_physics": "{'env_kwargs': {'gravity': 15.0, 'mass_pole': 0.2, 'half_length': 0.75, 'force_mag': 8.0}}",
+    "B3_wide_starts": "{'env_kwargs': {'init_range': 0.25}}",
+    "B4_mirror": "{'mirror': True}",
+    "B5_extreme_physics": "{'env_kwargs': {'gravity': 25.0, 'mass_pole': 0.5, 'half_length': 1.25, 'force_mag': 5.0}}",
+    "B6_hard_plus_wide": "{'env_kwargs': {'gravity': 15.0, 'mass_pole': 0.2, 'half_length': 0.75, 'force_mag': 8.0, 'init_range': 0.25}}"
+  },
+  "note": "Per-seed scores recovered from run log (rounded to nearest integer) after a runtime restart interrupted the final seed; that seed was re-run exactly. Re-running experiments/holdout_test.py reproduces full-precision values.",
+  "summary": {
+    "linear": {
+      "label": "Linear Q",
+      "splits": {
+        "A_train": {
+          "mean": 165.0,
+          "std": 178.11007832236783,
+          "min": 9.0,
+          "per_seed": [
+            135.0,
+            9.0,
+            9.0,
+            177.0,
+            495.0
+          ],
+          "retention_vs_A": 1.0,
+          "gap_vs_A": 0.0
+        },
+        "B1_mild_physics": {
+          "mean": 153.2,
+          "std": 167.54509840636936,
+          "min": 11.0,
+          "per_seed": [
+            116.0,
+            11.0,
+            11.0,
+            161.0,
+            467.0
+          ],
+          "retention_vs_A": 0.9284848484848485,
+          "gap_vs_A": 11.800000000000011
+        },
+        "B2_hard_physics": {
+          "mean": 127.2,
+          "std": 130.8730682760972,
+          "min": 12.0,
+          "per_seed": [
+            99.0,
+            12.0,
+            12.0,
+            145.0,
+            368.0
+          ],
+          "retention_vs_A": 0.7709090909090909,
+          "gap_vs_A": 37.8
+        },
+        "B3_wide_starts": {
+          "mean": 127.4,
+          "std": 124.01064470439624,
+          "min": 8.0,
+          "per_seed": [
+            119.0,
+            8.0,
+            9.0,
+            155.0,
+            346.0
+          ],
+          "retention_vs_A": 0.7721212121212122,
+          "gap_vs_A": 37.599999999999994
+        },
+        "B4_mirror": {
+          "mean": 167.0,
+          "std": 179.84548924006964,
+          "min": 9.0,
+          "per_seed": [
+            139.0,
+            9.0,
+            9.0,
+            178.0,
+            500.0
+          ],
+          "retention_vs_A": 1.0121212121212122,
+          "gap_vs_A": -2.0
+        },
+        "B5_extreme_physics": {
+          "mean": 79.8,
+          "std": 59.68048257177551,
+          "min": 19.0,
+          "per_seed": [
+            78.0,
+            20.0,
+            19.0,
+            102.0,
+            180.0
+          ],
+          "retention_vs_A": 0.48363636363636364,
+          "gap_vs_A": 85.2
+        },
+        "B6_hard_plus_wide": {
+          "mean": 81.4,
+          "std": 59.4864690496923,
+          "min": 11.0,
+          "per_seed": [
+            102.0,
+            11.0,
+            12.0,
+            127.0,
+            155.0
+          ],
+          "retention_vs_A": 0.49333333333333335,
+          "gap_vs_A": 83.6
+        }
+      }
+    },
+    "dqn": {
+      "label": "DQN (MLP 128)",
+      "splits": {
+        "A_train": {
+          "mean": 210.0,
+          "std": 154.7811358014923,
+          "min": 88.0,
+          "per_seed": [
+            88.0,
+            241.0,
+            106.0,
+            500.0,
+            115.0
+          ],
+          "retention_vs_A": 1.0,
+          "gap_vs_A": 0.0
+        },
+        "B1_mild_physics": {
+          "mean": 189.0,
+          "std": 158.55219960631263,
+          "min": 72.0,
+          "per_seed": [
+            72.0,
+            167.0,
+            101.0,
+            500.0,
+            105.0
+          ],
+          "retention_vs_A": 0.9,
+          "gap_vs_A": 21.0
+        },
+        "B2_hard_physics": {
+          "mean": 141.4,
+          "std": 149.9647958688972,
+          "min": 28.0,
+          "per_seed": [
+            28.0,
+            67.0,
+            78.0,
+            438.0,
+            96.0
+          ],
+          "retention_vs_A": 0.6733333333333333,
+          "gap_vs_A": 68.6
+        },
+        "B3_wide_starts": {
+          "mean": 177.0,
+          "std": 138.02608449130187,
+          "min": 78.0,
+          "per_seed": [
+            78.0,
+            142.0,
+            112.0,
+            450.0,
+            103.0
+          ],
+          "retention_vs_A": 0.8428571428571429,
+          "gap_vs_A": 33.0
+        },
+        "B4_mirror": {
+          "mean": 229.2,
+          "std": 162.8587117718914,
+          "min": 89.0,
+          "per_seed": [
+            89.0,
+            336.0,
+            106.0,
+            500.0,
+            115.0
+          ],
+          "retention_vs_A": 1.0914285714285714,
+          "gap_vs_A": -19.19999999999999
+        },
+        "B5_extreme_physics": {
+          "mean": 26.6,
+          "std": 10.707007051459337,
+          "min": 21.0,
+          "per_seed": [
+            21.0,
+            21.0,
+            48.0,
+            22.0,
+            21.0
+          ],
+          "retention_vs_A": 0.12666666666666668,
+          "gap_vs_A": 183.4
+        },
+        "B6_hard_plus_wide": {
+          "mean": 142.8,
+          "std": 155.39806948607824,
+          "min": 23.0,
+          "per_seed": [
+            23.0,
+            66.0,
+            89.0,
+            450.0,
+            86.0
+          ],
+          "retention_vs_A": 0.68,
+          "gap_vs_A": 67.19999999999999
+        }
+      }
+    },
+    "grmh": {
+      "label": "GRM-H (stabilised)",
+      "splits": {
+        "A_train": {
+          "mean": 490.0,
+          "std": 15.8871016865884,
+          "min": 459.0,
+          "per_seed": [
+            491.0,
+            459.0,
+            500.0,
+            500.0,
+            500.0
+          ],
+          "retention_vs_A": 1.0,
+          "gap_vs_A": 0.0
+        },
+        "B1_mild_physics": {
+          "mean": 471.0,
+          "std": 34.71022903986662,
+          "min": 428.0,
+          "per_seed": [
+            428.0,
+            429.0,
+            498.0,
+            500.0,
+            500.0
+          ],
+          "retention_vs_A": 0.9612244897959183,
+          "gap_vs_A": 19.0
+        },
+        "B2_hard_physics": {
+          "mean": 446.6,
+          "std": 51.433840999870895,
+          "min": 368.0,
+          "per_seed": [
+            368.0,
+            404.0,
+            474.0,
+            487.0,
+            500.0
+          ],
+          "retention_vs_A": 0.9114285714285715,
+          "gap_vs_A": 43.39999999999998
+        },
+        "B3_wide_starts": {
+          "mean": 328.8,
+          "std": 38.48843982288708,
+          "min": 281.0,
+          "per_seed": [
+            281.0,
+            286.0,
+            347.0,
+            352.0,
+            378.0
+          ],
+          "retention_vs_A": 0.6710204081632654,
+          "gap_vs_A": 161.2
+        },
+        "B4_mirror": {
+          "mean": 490.0,
+          "std": 15.8871016865884,
+          "min": 459.0,
+          "per_seed": [
+            491.0,
+            459.0,
+            500.0,
+            500.0,
+            500.0
+          ],
+          "retention_vs_A": 1.0,
+          "gap_vs_A": 0.0
+        },
+        "B5_extreme_physics": {
+          "mean": 302.4,
+          "std": 71.63686201949385,
+          "min": 184.0,
+          "per_seed": [
+            184.0,
+            276.0,
+            326.0,
+            324.0,
+            402.0
+          ],
+          "retention_vs_A": 0.6171428571428571,
+          "gap_vs_A": 187.60000000000002
+        },
+        "B6_hard_plus_wide": {
+          "mean": 232.0,
+          "std": 52.375566822708464,
+          "min": 139.0,
+          "per_seed": [
+            139.0,
+            221.0,
+            247.0,
+            257.0,
+            296.0
+          ],
+          "retention_vs_A": 0.47346938775510206,
+          "gap_vs_A": 258.0
+        }
+      }
+    },
+    "grmh_no_context": {
+      "label": "GRM-H no-context (ablation)",
+      "splits": {
+        "A_train": {
+          "mean": 405.8,
+          "std": 154.08880556354507,
+          "min": 103.0,
+          "per_seed": [
+            500.0,
+            426.0,
+            500.0,
+            500.0,
+            103.0
+          ],
+          "retention_vs_A": 1.0,
+          "gap_vs_A": 0.0
+        },
+        "B1_mild_physics": {
+          "mean": 401.6,
+          "std": 123.82180744925347,
+          "min": 168.0,
+          "per_seed": [
+            452.0,
+            388.0,
+            500.0,
+            500.0,
+            168.0
+          ],
+          "retention_vs_A": 0.9896500739280434,
+          "gap_vs_A": 4.199999999999989
+        },
+        "B2_hard_physics": {
+          "mean": 427.0,
+          "std": 62.70566162636353,
+          "min": 331.0,
+          "per_seed": [
+            408.0,
+            331.0,
+            492.0,
+            500.0,
+            404.0
+          ],
+          "retention_vs_A": 1.0522424839822573,
+          "gap_vs_A": -21.19999999999999
+        },
+        "B3_wide_starts": {
+          "mean": 284.4,
+          "std": 115.54496960058452,
+          "min": 70.0,
+          "per_seed": [
+            320.0,
+            270.0,
+            363.0,
+            399.0,
+            70.0
+          ],
+          "retention_vs_A": 0.700837851158206,
+          "gap_vs_A": 121.40000000000003
+        },
+        "B4_mirror": {
+          "mean": 405.8,
+          "std": 154.08880556354507,
+          "min": 103.0,
+          "per_seed": [
+            500.0,
+            426.0,
+            500.0,
+            500.0,
+            103.0
+          ],
+          "retention_vs_A": 1.0,
+          "gap_vs_A": 0.0
+        },
+        "B5_extreme_physics": {
+          "mean": 340.2,
+          "std": 91.86163508233457,
+          "min": 230.0,
+          "per_seed": [
+            230.0,
+            233.0,
+            370.0,
+            428.0,
+            440.0
+          ],
+          "retention_vs_A": 0.8383440118284868,
+          "gap_vs_A": 65.60000000000002
+        },
+        "B6_hard_plus_wide": {
+          "mean": 239.6,
+          "std": 62.201607696264574,
+          "min": 152.0,
+          "per_seed": [
+            152.0,
+            185.0,
+            277.0,
+            322.0,
+            262.0
+          ],
+          "retention_vs_A": 0.5904386397240019,
+          "gap_vs_A": 166.20000000000002
+        }
+      }
+    },
+    "grmh_uniform": {
+      "label": "GRM-H uniform replay (ablation)",
+      "splits": {
+        "A_train": {
+          "mean": 494.2,
+          "std": 4.955804677345546,
+          "min": 489.0,
+          "per_seed": [
+            500.0,
+            489.0,
+            493.0,
+            489.0,
+            500.0
+          ],
+          "retention_vs_A": 1.0,
+          "gap_vs_A": 0.0
+        },
+        "B1_mild_physics": {
+          "mean": 445.93,
+          "std": 9.52993179408961,
+          "min": 436.0,
+          "per_seed": [
+            447.0,
+            436.0,
+            463.0,
+            438.0,
+            445.65
+          ],
+          "retention_vs_A": 0.9023269931201943,
+          "gap_vs_A": 48.26999999999998
+        },
+        "B2_hard_physics": {
+          "mean": 393.11,
+          "std": 8.722866501328562,
+          "min": 383.0,
+          "per_seed": [
+            393.0,
+            386.0,
+            408.0,
+            383.0,
+            395.55
+          ],
+          "retention_vs_A": 0.795447187373533,
+          "gap_vs_A": 101.08999999999997
+        },
+        "B3_wide_starts": {
+          "mean": 281.79,
+          "std": 21.72777945396169,
+          "min": 254.0,
+          "per_seed": [
+            298.0,
+            257.0,
+            295.0,
+            254.0,
+            304.95
+          ],
+          "retention_vs_A": 0.5701942533387293,
+          "gap_vs_A": 212.40999999999997
+        },
+        "B4_mirror": {
+          "mean": 494.2,
+          "std": 4.955804677345546,
+          "min": 489.0,
+          "per_seed": [
+            500.0,
+            489.0,
+            493.0,
+            489.0,
+            500.0
+          ],
+          "retention_vs_A": 1.0,
+          "gap_vs_A": 0.0
+        },
+        "B5_extreme_physics": {
+          "mean": 213.36999999999998,
+          "std": 18.70688643254136,
+          "min": 195.0,
+          "per_seed": [
+            205.0,
+            213.0,
+            249.0,
+            195.0,
+            204.85
+          ],
+          "retention_vs_A": 0.4317482800485633,
+          "gap_vs_A": 280.83000000000004
+        },
+        "B6_hard_plus_wide": {
+          "mean": 162.57,
+          "std": 16.769007126243345,
+          "min": 147.0,
+          "per_seed": [
+            147.0,
+            157.0,
+            195.0,
+            154.0,
+            159.85
+          ],
+          "retention_vs_A": 0.3289558883043302,
+          "gap_vs_A": 331.63
+        }
+      }
+    }
+  },
+  "runs": {
+    "linear": [
+      {
+        "seed": 0,
+        "scores": {
+          "A_train": 135.0,
+          "B1_mild_physics": 116.0,
+          "B2_hard_physics": 99.0,
+          "B3_wide_starts": 119.0,
+          "B4_mirror": 139.0,
+          "B5_extreme_physics": 78.0,
+          "B6_hard_plus_wide": 102.0
+        }
+      },
+      {
+        "seed": 1,
+        "scores": {
+          "A_train": 9.0,
+          "B1_mild_physics": 11.0,
+          "B2_hard_physics": 12.0,
+          "B3_wide_starts": 8.0,
+          "B4_mirror": 9.0,
+          "B5_extreme_physics": 20.0,
+          "B6_hard_plus_wide": 11.0
+        }
+      },
+      {
+        "seed": 2,
+        "scores": {
+          "A_train": 9.0,
+          "B1_mild_physics": 11.0,
+          "B2_hard_physics": 12.0,
+          "B3_wide_starts": 9.0,
+          "B4_mirror": 9.0,
+          "B5_extreme_physics": 19.0,
+          "B6_hard_plus_wide": 12.0
+        }
+      },
+      {
+        "seed": 3,
+        "scores": {
+          "A_train": 177.0,
+          "B1_mild_physics": 161.0,
+          "B2_hard_physics": 145.0,
+          "B3_wide_starts": 155.0,
+          "B4_mirror": 178.0,
+          "B5_extreme_physics": 102.0,
+          "B6_hard_plus_wide": 127.0
+        }
+      },
+      {
+        "seed": 4,
+        "scores": {
+          "A_train": 495.0,
+          "B1_mild_physics": 467.0,
+          "B2_hard_physics": 368.0,
+          "B3_wide_starts": 346.0,
+          "B4_mirror": 500.0,
+          "B5_extreme_physics": 180.0,
+          "B6_hard_plus_wide": 155.0
+        }
+      }
+    ],
+    "dqn": [
+      {
+        "seed": 0,
+        "scores": {
+          "A_train": 88.0,
+          "B1_mild_physics": 72.0,
+          "B2_hard_physics": 28.0,
+          "B3_wide_starts": 78.0,
+          "B4_mirror": 89.0,
+          "B5_extreme_physics": 21.0,
+          "B6_hard_plus_wide": 23.0
+        }
+      },
+      {
+        "seed": 1,
+        "scores": {
+          "A_train": 241.0,
+          "B1_mild_physics": 167.0,
+          "B2_hard_physics": 67.0,
+          "B3_wide_starts": 142.0,
+          "B4_mirror": 336.0,
+          "B5_extreme_physics": 21.0,
+          "B6_hard_plus_wide": 66.0
+        }
+      },
+      {
+        "seed": 2,
+        "scores": {
+          "A_train": 106.0,
+          "B1_mild_physics": 101.0,
+          "B2_hard_physics": 78.0,
+          "B3_wide_starts": 112.0,
+          "B4_mirror": 106.0,
+          "B5_extreme_physics": 48.0,
+          "B6_hard_plus_wide": 89.0
+        }
+      },
+      {
+        "seed": 3,
+        "scores": {
+          "A_train": 500.0,
+          "B1_mild_physics": 500.0,
+          "B2_hard_physics": 438.0,
+          "B3_wide_starts": 450.0,
+          "B4_mirror": 500.0,
+          "B5_extreme_physics": 22.0,
+          "B6_hard_plus_wide": 450.0
+        }
+      },
+      {
+        "seed": 4,
+        "scores": {
+          "A_train": 115.0,
+          "B1_mild_physics": 105.0,
+          "B2_hard_physics": 96.0,
+          "B3_wide_starts": 103.0,
+          "B4_mirror": 115.0,
+          "B5_extreme_physics": 21.0,
+          "B6_hard_plus_wide": 86.0
+        }
+      }
+    ],
+    "grmh": [
+      {
+        "seed": 0,
+        "scores": {
+          "A_train": 491.0,
+          "B1_mild_physics": 428.0,
+          "B2_hard_physics": 368.0,
+          "B3_wide_starts": 281.0,
+          "B4_mirror": 491.0,
+          "B5_extreme_physics": 184.0,
+          "B6_hard_plus_wide": 139.0
+        }
+      },
+      {
+        "seed": 1,
+        "scores": {
+          "A_train": 459.0,
+          "B1_mild_physics": 429.0,
+          "B2_hard_physics": 404.0,
+          "B3_wide_starts": 286.0,
+          "B4_mirror": 459.0,
+          "B5_extreme_physics": 276.0,
+          "B6_hard_plus_wide": 221.0
+        }
+      },
+      {
+        "seed": 2,
+        "scores": {
+          "A_train": 500.0,
+          "B1_mild_physics": 498.0,
+          "B2_hard_physics": 474.0,
+          "B3_wide_starts": 347.0,
+          "B4_mirror": 500.0,
+          "B5_extreme_physics": 326.0,
+          "B6_hard_plus_wide": 247.0
+        }
+      },
+      {
+        "seed": 3,
+        "scores": {
+          "A_train": 500.0,
+          "B1_mild_physics": 500.0,
+          "B2_hard_physics": 487.0,
+          "B3_wide_starts": 352.0,
+          "B4_mirror": 500.0,
+          "B5_extreme_physics": 324.0,
+          "B6_hard_plus_wide": 257.0
+        }
+      },
+      {
+        "seed": 4,
+        "scores": {
+          "A_train": 500.0,
+          "B1_mild_physics": 500.0,
+          "B2_hard_physics": 500.0,
+          "B3_wide_starts": 378.0,
+          "B4_mirror": 500.0,
+          "B5_extreme_physics": 402.0,
+          "B6_hard_plus_wide": 296.0
+        }
+      }
+    ],
+    "grmh_no_context": [
+      {
+        "seed": 0,
+        "scores": {
+          "A_train": 500.0,
+          "B1_mild_physics": 452.0,
+          "B2_hard_physics": 408.0,
+          "B3_wide_starts": 320.0,
+          "B4_mirror": 500.0,
+          "B5_extreme_physics": 230.0,
+          "B6_hard_plus_wide": 152.0
+        }
+      },
+      {
+        "seed": 1,
+        "scores": {
+          "A_train": 426.0,
+          "B1_mild_physics": 388.0,
+          "B2_hard_physics": 331.0,
+          "B3_wide_starts": 270.0,
+          "B4_mirror": 426.0,
+          "B5_extreme_physics": 233.0,
+          "B6_hard_plus_wide": 185.0
+        }
+      },
+      {
+        "seed": 2,
+        "scores": {
+          "A_train": 500.0,
+          "B1_mild_physics": 500.0,
+          "B2_hard_physics": 492.0,
+          "B3_wide_starts": 363.0,
+          "B4_mirror": 500.0,
+          "B5_extreme_physics": 370.0,
+          "B6_hard_plus_wide": 277.0
+        }
+      },
+      {
+        "seed": 3,
+        "scores": {
+          "A_train": 500.0,
+          "B1_mild_physics": 500.0,
+          "B2_hard_physics": 500.0,
+          "B3_wide_starts": 399.0,
+          "B4_mirror": 500.0,
+          "B5_extreme_physics": 428.0,
+          "B6_hard_plus_wide": 322.0
+        }
+      },
+      {
+        "seed": 4,
+        "scores": {
+          "A_train": 103.0,
+          "B1_mild_physics": 168.0,
+          "B2_hard_physics": 404.0,
+          "B3_wide_starts": 70.0,
+          "B4_mirror": 103.0,
+          "B5_extreme_physics": 440.0,
+          "B6_hard_plus_wide": 262.0
+        }
+      }
+    ],
+    "grmh_uniform": [
+      {
+        "seed": 0,
+        "scores": {
+          "A_train": 500.0,
+          "B1_mild_physics": 447.0,
+          "B2_hard_physics": 393.0,
+          "B3_wide_starts": 298.0,
+          "B4_mirror": 500.0,
+          "B5_extreme_physics": 205.0,
+          "B6_hard_plus_wide": 147.0
+        }
+      },
+      {
+        "seed": 1,
+        "scores": {
+          "A_train": 489.0,
+          "B1_mild_physics": 436.0,
+          "B2_hard_physics": 386.0,
+          "B3_wide_starts": 257.0,
+          "B4_mirror": 489.0,
+          "B5_extreme_physics": 213.0,
+          "B6_hard_plus_wide": 157.0
+        }
+      },
+      {
+        "seed": 2,
+        "scores": {
+          "A_train": 493.0,
+          "B1_mild_physics": 463.0,
+          "B2_hard_physics": 408.0,
+          "B3_wide_starts": 295.0,
+          "B4_mirror": 493.0,
+          "B5_extreme_physics": 249.0,
+          "B6_hard_plus_wide": 195.0
+        }
+      },
+      {
+        "seed": 3,
+        "scores": {
+          "A_train": 489.0,
+          "B1_mild_physics": 438.0,
+          "B2_hard_physics": 383.0,
+          "B3_wide_starts": 254.0,
+          "B4_mirror": 489.0,
+          "B5_extreme_physics": 195.0,
+          "B6_hard_plus_wide": 154.0
+        }
+      },
+      {
+        "seed": 4,
+        "scores": {
+          "A_train": 500.0,
+          "B1_mild_physics": 445.65,
+          "B2_hard_physics": 395.55,
+          "B3_wide_starts": 304.95,
+          "B4_mirror": 500.0,
+          "B5_extreme_physics": 204.85,
+          "B6_hard_plus_wide": 159.85
+        }
+      }
+    ]
+  }
+}

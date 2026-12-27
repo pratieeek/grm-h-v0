@@ -1,0 +1,375 @@
+{
+  "budget_steps": 5000,
+  "batch_size": 64,
+  "seeds": [
+    0
+  ],
+  "eval_episodes_per_split": 20,
+  "train_distribution": "standard CartPole only",
+  "splits": {
+    "A_train": "{}",
+    "B1_mild_physics": "{'env_kwargs': {'gravity': 12.0, 'mass_pole': 0.15, 'half_length': 0.6, 'force_mag': 9.0}}",
+    "B2_hard_physics": "{'env_kwargs': {'gravity': 15.0, 'mass_pole': 0.2, 'half_length': 0.75, 'force_mag': 8.0}}",
+    "B3_wide_starts": "{'env_kwargs': {'init_range': 0.25}}",
+    "B4_mirror": "{'mirror': True}"
+  },
+  "summary": {
+    "linear": {
+      "label": "Linear Q",
+      "splits": {
+        "A_train": {
+          "mean": 8.95,
+          "std": 0.0,
+          "min": 8.95,
+          "per_seed": [
+            8.95
+          ],
+          "retention_vs_A": 1.0,
+          "gap_vs_A": 0.0
+        },
+        "B1_mild_physics": {
+          "mean": 10.1,
+          "std": 0.0,
+          "min": 10.1,
+          "per_seed": [
+            10.1
+          ],
+          "retention_vs_A": 1.1284916201117319,
+          "gap_vs_A": -1.1500000000000004
+        },
+        "B2_hard_physics": {
+          "mean": 11.75,
+          "std": 0.0,
+          "min": 11.75,
+          "per_seed": [
+            11.75
+          ],
+          "retention_vs_A": 1.3128491620111733,
+          "gap_vs_A": -2.8000000000000007
+        },
+        "B3_wide_starts": {
+          "mean": 6.7,
+          "std": 0.0,
+          "min": 6.7,
+          "per_seed": [
+            6.7
+          ],
+          "retention_vs_A": 0.7486033519553074,
+          "gap_vs_A": 2.249999999999999
+        },
+        "B4_mirror": {
+          "mean": 8.9,
+          "std": 0.0,
+          "min": 8.9,
+          "per_seed": [
+            8.9
+          ],
+          "retention_vs_A": 0.9944134078212292,
+          "gap_vs_A": 0.049999999999998934
+        }
+      }
+    },
+    "dqn": {
+      "label": "DQN (MLP 128)",
+      "splits": {
+        "A_train": {
+          "mean": 228.25,
+          "std": 0.0,
+          "min": 228.25,
+          "per_seed": [
+            228.25
+          ],
+          "retention_vs_A": 1.0,
+          "gap_vs_A": 0.0
+        },
+        "B1_mild_physics": {
+          "mean": 194.95,
+          "std": 0.0,
+          "min": 194.95,
+          "per_seed": [
+            194.95
+          ],
+          "retention_vs_A": 0.8541073384446878,
+          "gap_vs_A": 33.30000000000001
+        },
+        "B2_hard_physics": {
+          "mean": 171.45,
+          "std": 0.0,
+          "min": 171.45,
+          "per_seed": [
+            171.45
+          ],
+          "retention_vs_A": 0.7511500547645126,
+          "gap_vs_A": 56.80000000000001
+        },
+        "B3_wide_starts": {
+          "mean": 245.55,
+          "std": 0.0,
+          "min": 245.55,
+          "per_seed": [
+            245.55
+          ],
+          "retention_vs_A": 1.0757940854326398,
+          "gap_vs_A": -17.30000000000001
+        },
+        "B4_mirror": {
+          "mean": 235.5,
+          "std": 0.0,
+          "min": 235.5,
+          "per_seed": [
+            235.5
+          ],
+          "retention_vs_A": 1.031763417305586,
+          "gap_vs_A": -7.25
+        }
+      }
+    },
+    "grmh": {
+      "label": "GRM-H (stabilised)",
+      "splits": {
+        "A_train": {
+          "mean": 500.0,
+          "std": 0.0,
+          "min": 500.0,
+          "per_seed": [
+            500.0
+          ],
+          "retention_vs_A": 1.0,
+          "gap_vs_A": 0.0
+        },
+        "B1_mild_physics": {
+          "mean": 500.0,
+          "std": 0.0,
+          "min": 500.0,
+          "per_seed": [
+            500.0
+          ],
+          "retention_vs_A": 1.0,
+          "gap_vs_A": 0.0
+        },
+        "B2_hard_physics": {
+          "mean": 500.0,
+          "std": 0.0,
+          "min": 500.0,
+          "per_seed": [
+            500.0
+          ],
+          "retention_vs_A": 1.0,
+          "gap_vs_A": 0.0
+        },
+        "B3_wide_starts": {
+          "mean": 449.2,
+          "std": 0.0,
+          "min": 449.2,
+          "per_seed": [
+            449.2
+          ],
+          "retention_vs_A": 0.8984,
+          "gap_vs_A": 50.80000000000001
+        },
+        "B4_mirror": {
+          "mean": 500.0,
+          "std": 0.0,
+          "min": 500.0,
+          "per_seed": [
+            500.0
+          ],
+          "retention_vs_A": 1.0,
+          "gap_vs_A": 0.0
+        }
+      }
+    },
+    "grmh_no_context": {
+      "label": "GRM-H no-context (ablation)",
+      "splits": {
+        "A_train": {
+          "mean": 500.0,
+          "std": 0.0,
+          "min": 500.0,
+          "per_seed": [
+            500.0
+          ],
+          "retention_vs_A": 1.0,
+          "gap_vs_A": 0.0
+        },
+        "B1_mild_physics": {
+          "mean": 500.0,
+          "std": 0.0,
+          "min": 500.0,
+          "per_seed": [
+            500.0
+          ],
+          "retention_vs_A": 1.0,
+          "gap_vs_A": 0.0
+        },
+        "B2_hard_physics": {
+          "mean": 500.0,
+          "std": 0.0,
+          "min": 500.0,
+          "per_seed": [
+            500.0
+          ],
+          "retention_vs_A": 1.0,
+          "gap_vs_A": 0.0
+        },
+        "B3_wide_starts": {
+          "mean": 388.05,
+          "std": 0.0,
+          "min": 388.05,
+          "per_seed": [
+            388.05
+          ],
+          "retention_vs_A": 0.7761,
+          "gap_vs_A": 111.94999999999999
+        },
+        "B4_mirror": {
+          "mean": 500.0,
+          "std": 0.0,
+          "min": 500.0,
+          "per_seed": [
+            500.0
+          ],
+          "retention_vs_A": 1.0,
+          "gap_vs_A": 0.0
+        }
+      }
+    },
+    "grmh_uniform": {
+      "label": "GRM-H uniform replay (ablation)",
+      "splits": {
+        "A_train": {
+          "mean": 8.9,
+          "std": 0.0,
+          "min": 8.9,
+          "per_seed": [
+            8.9
+          ],
+          "retention_vs_A": 1.0,
+          "gap_vs_A": 0.0
+        },
+        "B1_mild_physics": {
+          "mean": 10.1,
+          "std": 0.0,
+          "min": 10.1,
+          "per_seed": [
+            10.1
+          ],
+          "retention_vs_A": 1.1348314606741572,
+          "gap_vs_A": -1.1999999999999993
+        },
+        "B2_hard_physics": {
+          "mean": 11.7,
+          "std": 0.0,
+          "min": 11.7,
+          "per_seed": [
+            11.7
+          ],
+          "retention_vs_A": 1.3146067415730336,
+          "gap_vs_A": -2.799999999999999
+        },
+        "B3_wide_starts": {
+          "mean": 6.7,
+          "std": 0.0,
+          "min": 6.7,
+          "per_seed": [
+            6.7
+          ],
+          "retention_vs_A": 0.7528089887640449,
+          "gap_vs_A": 2.2
+        },
+        "B4_mirror": {
+          "mean": 8.9,
+          "std": 0.0,
+          "min": 8.9,
+          "per_seed": [
+            8.9
+          ],
+          "retention_vs_A": 1.0,
+          "gap_vs_A": 0.0
+        }
+      }
+    }
+  },
+  "runs": {
+    "linear": [
+      {
+        "seed": 0,
+        "scores": {
+          "A_train": 8.95,
+          "B1_mild_physics": 10.1,
+          "B2_hard_physics": 11.75,
+          "B3_wide_starts": 6.7,
+          "B4_mirror": 8.9
+        },
+        "weights_unchanged_by_eval": true,
+        "n_params": 10,
+        "n_fixed": 0,
+        "seconds": 3.7
+      }
+    ],
+    "dqn": [
+      {
+        "seed": 0,
+        "scores": {
+          "A_train": 228.25,
+          "B1_mild_physics": 194.95,
+          "B2_hard_physics": 171.45,
+          "B3_wide_starts": 245.55,
+          "B4_mirror": 235.5
+        },
+        "weights_unchanged_by_eval": true,
+        "n_params": 17410,
+        "n_fixed": 0,
+        "seconds": 33.6
+      }
+    ],
+    "grmh": [
+      {
+        "seed": 0,
+        "scores": {
+          "A_train": 500.0,
+          "B1_mild_physics": 500.0,
+          "B2_hard_physics": 500.0,
+          "B3_wide_starts": 449.2,
+          "B4_mirror": 500.0
+        },
+        "weights_unchanged_by_eval": true,
+        "n_params": 1024,
+        "n_fixed": 1024,
+        "seconds": 25.8
+      }
+    ],
+    "grmh_no_context": [
+      {
+        "seed": 0,
+        "scores": {
+          "A_train": 500.0,
+          "B1_mild_physics": 500.0,
+          "B2_hard_physics": 500.0,
+          "B3_wide_starts": 388.05,
+          "B4_mirror": 500.0
+        },
+        "weights_unchanged_by_eval": true,
+        "n_params": 1024,
+        "n_fixed": 1024,
+        "seconds": 25.6
+      }
+    ],
+    "grmh_uniform": [
+      {
+        "seed": 0,
+        "scores": {
+          "A_train": 8.9,
+          "B1_mild_physics": 10.1,
+          "B2_hard_physics": 11.7,
+          "B3_wide_starts": 6.7,
+          "B4_mirror": 8.9
+        },
+        "weights_unchanged_by_eval": true,
+        "n_params": 1024,
+        "n_fixed": 1024,
+        "seconds": 17.0
+      }
+    ]
+  }
+}
